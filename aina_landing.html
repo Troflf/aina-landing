@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AINA — Talent Mirror Platform</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f8f8f3;
+  --bg2:#f0f0eb;
+  --border:#e4e4dc;
+  --border2:#d4d4cc;
+  --text:#1a1a1a;
+  --muted:#888880;
+  --purple:#5b4fcf;
+  --card:#ffffff;
+  --green:#16a34a;
+  --red:#dc2626;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(248,248,243,0.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{font-size:1.15rem;font-weight:800;letter-spacing:-0.02em;color:var(--text)}
+.logo span{color:var(--purple)}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.88rem;transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--text)!important;color:var(--bg)!important;padding:0.5rem 1.2rem;border-radius:8px;font-weight:600!important;font-size:0.88rem!important}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden}
+.hero-inner{max-width:1080px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:0.45rem;background:rgba(91,79,207,0.08);border:1px solid rgba(91,79,207,0.2);color:var(--purple);padding:0.3rem 1rem;border-radius:100px;font-size:0.75rem;font-weight:600;letter-spacing:0.05em;margin-bottom:1.8rem;text-transform:uppercase}
+.badge-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+h1{font-size:clamp(3rem,5vw,5rem);font-weight:900;letter-spacing:-0.05em;line-height:1.0;margin-bottom:1.4rem;color:var(--text)}
+h1 em{font-style:normal;color:var(--purple)}
+.hero-sub{color:var(--muted);font-size:1.05rem;max-width:460px;margin-bottom:2.5rem;line-height:1.75}
+.hero-btns{display:flex;gap:0.9rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.hero-guarantee{font-size:0.82rem;color:var(--muted)}
+.hero-guarantee strong{color:var(--green)}
+
+/* HERO RIGHT */
+.hero-right{display:flex;flex-direction:column;gap:0.8rem}
+.pc-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:0.5rem;display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
+.pc-col{border-radius:14px;padding:1.4rem}
+.pc-col.aina{background:var(--card);box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.pc-label{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.9rem}
+.pc-price-big{font-size:2.6rem;font-weight:900;letter-spacing:-0.05em;line-height:1;margin-bottom:0.2rem}
+.pc-price-big.strike{text-decoration:line-through;color:var(--red);opacity:0.7;font-size:2rem}
+.pc-sub{font-size:0.78rem;color:var(--muted);margin-bottom:1.2rem}
+.pc-row{display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;color:var(--muted);margin-bottom:0.45rem}
+.pc-row.good{color:var(--text)}
+.pc-footer{text-align:center;font-size:0.88rem;font-weight:700;color:var(--text);padding:0.4rem 0}
+
+/* TICKER */
+.ticker-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);padding:1rem 0;overflow:hidden;position:relative}
+.ticker-fade{position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.ticker-fade.l{left:0;background:linear-gradient(90deg,var(--bg2),transparent)}
+.ticker-fade.r{right:0;background:linear-gradient(270deg,var(--bg2),transparent)}
+.ticker-track{display:flex;gap:2.5rem;width:max-content;animation:ticker 35s linear infinite;align-items:center}
+.ticker-item{font-size:0.85rem;font-weight:600;color:var(--muted);white-space:nowrap}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:5.5rem 2rem}
+.container{max-width:1080px;margin:0 auto}
+h2{font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:800;letter-spacing:-0.035em;line-height:1.1;margin-bottom:2.5rem;text-align:center;color:var(--text)}
+h2 em{font-style:normal;color:var(--purple)}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.step{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem}
+.step-num{width:34px;height:34px;background:rgba(91,79,207,0.08);border:1px solid rgba(91,79,207,0.18);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;color:var(--purple);margin-bottom:1rem}
+.step h3{font-size:0.95rem;font-weight:700;margin-bottom:0.5rem;color:var(--text)}
+.step p{font-size:0.85rem;color:var(--muted);line-height:1.55}
+.step-time{margin-top:0.9rem;padding-top:0.9rem;border-top:1px solid var(--border);font-size:0.78rem;color:var(--purple)}
+
+/* WHAT CHANGES */
+.wc-tabs{display:flex;justify-content:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.wc-tab{padding:0.5rem 1.3rem;border-radius:8px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:0.88rem;font-weight:500;cursor:pointer;transition:all 0.2s}
+.wc-tab.active{background:var(--text);border-color:var(--text);color:var(--bg)}
+.wc-panel{display:none}
+.wc-panel.active{display:block}
+.changes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.change-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem;display:flex;flex-direction:column;gap:1rem}
+.change-icon{font-size:1.5rem}
+.change-card h3{font-size:0.95rem;font-weight:700;color:var(--text)}
+.change-before{font-size:0.84rem;color:var(--red);line-height:1.5;padding:0.65rem 0.9rem;background:rgba(220,38,38,0.04);border-radius:8px;border-left:2px solid rgba(220,38,38,0.2)}
+.change-after{font-size:0.84rem;color:var(--green);line-height:1.5;padding:0.65rem 0.9rem;background:rgba(22,163,74,0.04);border-radius:8px;border-left:2px solid rgba(22,163,74,0.2)}
+
+/* TESTIMONIALS */
+.testi-marquee-wrap{overflow:hidden;position:relative;padding:0.5rem 0}
+.testi-marquee-wrap::before{content:'';position:absolute;left:0;top:0;bottom:0;width:120px;background:linear-gradient(90deg,var(--bg),transparent);z-index:2;pointer-events:none}
+.testi-marquee-wrap::after{content:'';position:absolute;right:0;top:0;bottom:0;width:120px;background:linear-gradient(270deg,var(--bg),transparent);z-index:2;pointer-events:none}
+.testi-marquee{display:flex;gap:1.2rem;width:max-content;animation:marquee 50s linear infinite}
+.testi-marquee:hover{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.testi-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem;width:320px;flex-shrink:0;display:flex;flex-direction:column;gap:1rem}
+.testi-logo{font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);padding:0.25rem 0.65rem;border:1px solid var(--border);border-radius:5px;display:inline-block}
+.testi-text{font-size:0.88rem;color:var(--text);line-height:1.7;flex:1;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:0.75rem;padding-top:0.8rem;border-top:1px solid var(--border)}
+.testi-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0;background:var(--bg2);color:var(--text)}
+.testi-name{font-size:0.83rem;font-weight:600;color:var(--text)}
+.testi-role{font-size:0.72rem;color:var(--muted)}
+
+/* PRICING */
+.pricing-section{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;max-width:900px;margin:0 auto}
+.pricing-left h2{text-align:left;margin-bottom:0.5rem}
+.pricing-left p{color:var(--muted);font-size:0.95rem;line-height:1.65;margin-bottom:2rem}
+.pricing-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;display:flex;flex-direction:column;gap:1.2rem}
+.pricing-big{font-size:3.5rem;font-weight:900;letter-spacing:-0.05em;line-height:1;color:var(--text)}
+.pricing-big span{font-size:1.1rem;font-weight:500;color:var(--muted)}
+.pricing-desc{font-size:0.85rem;color:var(--muted);line-height:1.5}
+.pricing-ctas{display:flex;gap:0.7rem;flex-wrap:wrap}
+.compare-box{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.cb-row{display:grid;grid-template-columns:1.8fr 1fr 1fr;border-bottom:1px solid var(--border)}
+.cb-row:last-child{border-bottom:none}
+.cb-cell{padding:0.75rem 1rem;font-size:0.83rem;display:flex;align-items:center;justify-content:center;text-align:center}
+.cb-cell:first-child{justify-content:flex-start;color:var(--muted)}
+.cb-row.header .cb-cell{font-size:0.7rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);background:var(--bg2)}
+.cb-row.header .cb-cell.hl{color:var(--purple);font-weight:800}
+.cb-row:not(.header):hover{background:var(--bg2)}
+.cb-check{color:var(--green);font-weight:700}
+.cb-cross{color:var(--red);opacity:0.7}
+
+/* BUTTONS */
+.btn-dark{display:inline-block;background:var(--text);color:var(--bg);padding:0.85rem 1.8rem;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.95rem;transition:all 0.2s;border:none;cursor:pointer;text-align:center}
+.btn-dark:hover{background:#333}
+.btn-outline{display:inline-block;background:transparent;color:var(--text);padding:0.85rem 1.8rem;border-radius:10px;text-decoration:none;font-weight:500;font-size:0.95rem;border:1px solid var(--border2);transition:all 0.2s;text-align:center}
+.btn-outline:hover{border-color:var(--text)}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:0.6rem;max-width:680px;margin:0 auto}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;color:var(--text);font-size:0.92rem;font-weight:500;padding:1.1rem 1.4rem;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+.faq-q:hover{color:var(--purple)}
+.faq-arrow{transition:transform 0.25s;color:var(--muted);font-size:0.8rem;flex-shrink:0}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease;padding:0 1.4rem;color:var(--muted);font-size:0.88rem;line-height:1.65}
+.faq-item.open .faq-a{max-height:200px;padding:0 1.4rem 1.2rem}
+
+/* CTA */
+.cta-final{background:var(--text);border-radius:20px;padding:5rem 3rem;text-align:center}
+.cta-final h2{color:var(--bg);margin-bottom:0.8rem}
+.cta-final h2 em{color:#a78bfa}
+.cta-final p{color:rgba(248,248,243,0.55);max-width:400px;margin:0 auto 2rem;font-size:1rem}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.btn-light{display:inline-block;background:var(--bg);color:var(--text);padding:0.95rem 2.2rem;border-radius:10px;text-decoration:none;font-weight:700;font-size:1rem;transition:all 0.2s}
+.btn-light:hover{background:#e8e8e0}
+.btn-outline-light{display:inline-block;background:transparent;color:rgba(248,248,243,0.75);padding:0.95rem 2.2rem;border-radius:10px;text-decoration:none;font-weight:500;font-size:1rem;border:1px solid rgba(248,248,243,0.2);transition:all 0.2s}
+.btn-outline-light:hover{border-color:rgba(248,248,243,0.5)}
+.trust-row{display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap}
+.trust-item{font-size:0.78rem;color:rgba(248,248,243,0.4)}
+.trust-dot{width:3px;height:3px;background:rgba(248,248,243,0.2);border-radius:50%;display:inline-block}
+
+/* PRESS */
+.press-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.press-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;gap:0.7rem;text-decoration:none;color:inherit;transition:border-color 0.2s,box-shadow 0.2s}
+.press-card:hover{border-color:var(--border2);box-shadow:0 4px 16px rgba(0,0,0,0.06)}
+.press-outlet{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.press-headline{font-size:0.9rem;font-weight:600;color:var(--text);line-height:1.45;flex:1}
+.press-footer{display:flex;align-items:center;justify-content:space-between;margin-top:0.2rem}
+.press-date{font-size:0.73rem;color:var(--muted)}
+.press-link{font-size:0.76rem;font-weight:600;color:var(--purple)}
+
+/* SECURITY */
+.sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.sec-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem;display:flex;gap:0.8rem}
+.sec-icon{font-size:1.2rem;flex-shrink:0;margin-top:2px}
+.sec-title{font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;color:var(--text)}
+.sec-text{font-size:0.78rem;color:var(--muted);line-height:1.5}
+
+footer{border-top:1px solid var(--border);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:var(--bg)}
+.footer-logo{font-size:1rem;font-weight:800;color:var(--text)}
+.footer-logo span{color:var(--purple)}
+footer p,footer a{font-size:0.78rem;color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--text)}
+
+@media(max-width:800px){
+  .hero-inner,.pricing-section{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .steps,.changes-grid,.press-grid,.sec-grid{grid-template-columns:1fr}
+  nav .nav-links a:not(.nav-cta){display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">AI<span>NA</span></div>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#demo" class="nav-cta">Get candidates →</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="badge"><span class="badge-dot"></span> Built by recruiters, for recruiters</div>
+      <h1 style="text-align:left">Get your shortlist<br>within <em>24 hours.</em></h1>
+      <p class="hero-sub">Share a brief and receive your first tier of qualified candidates by tomorrow — scored, ranked, and ready to meet.</p>
+      <div class="hero-btns">
+        <a href="#demo" class="btn-dark" style="font-size:1rem;padding:1rem 2.2rem">Hire with AINA →</a>
+        <a href="#demo" class="btn-outline" style="font-size:1rem;padding:1rem 2.2rem">Book a demo</a>
+      </div>
+      <p class="hero-guarantee">You only pay <strong>when you hire.</strong> 7% of annual salary.</p>
+    </div>
+    <div class="hero-right">
+      <div class="pc-wrap">
+        <div class="pc-col">
+          <div class="pc-label">Agency</div>
+          <div class="pc-price-big strike">25%</div>
+          <div class="pc-sub">of base salary</div>
+          <div class="pc-row"><span style="color:var(--red)">✕</span> Retainer upfront</div>
+          <div class="pc-row"><span style="color:var(--red)">✕</span> 8–12 week process</div>
+          <div class="pc-row"><span style="color:var(--red)">✕</span> No guarantee</div>
+        </div>
+        <div class="pc-col aina">
+          <div class="pc-label" style="color:var(--purple)">AINA</div>
+          <div class="pc-price-big">7%</div>
+          <div class="pc-sub">of annual salary, when you hire</div>
+          <div class="pc-row good"><span style="color:var(--green)">✓</span> No upfront fees</div>
+          <div class="pc-row good"><span style="color:var(--green)">✓</span> Shortlist in 24h</div>
+          <div class="pc-row good"><span style="color:var(--green)">✓</span> Free built-in ATS</div>
+        </div>
+      </div>
+      <div class="pc-footer">Half the cost. A fraction of the time.</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker-fade l"></div>
+  <div class="ticker-fade r"></div>
+  <div class="ticker-track">
+    <span class="ticker-item">NordLayer</span><span class="ticker-item">Palta</span><span class="ticker-item">Joom</span><span class="ticker-item">Flo Health</span><span class="ticker-item">Bolt</span><span class="ticker-item">Pipedrive</span><span class="ticker-item">Printify</span><span class="ticker-item">Omnisend</span><span class="ticker-item">Teamwork</span><span class="ticker-item">Vinted</span><span class="ticker-item">Wix</span><span class="ticker-item">monday.com</span><span class="ticker-item">Lokalise</span><span class="ticker-item">Surfshark</span><span class="ticker-item">Kilo Health</span><span class="ticker-item">Hostinger</span><span class="ticker-item">Lumora</span><span class="ticker-item">Senocom</span><span class="ticker-item">Dankolab</span><span class="ticker-item">Onecell</span>
+    <span class="ticker-item">NordLayer</span><span class="ticker-item">Palta</span><span class="ticker-item">Joom</span><span class="ticker-item">Flo Health</span><span class="ticker-item">Bolt</span><span class="ticker-item">Pipedrive</span><span class="ticker-item">Printify</span><span class="ticker-item">Omnisend</span><span class="ticker-item">Teamwork</span><span class="ticker-item">Vinted</span><span class="ticker-item">Wix</span><span class="ticker-item">monday.com</span><span class="ticker-item">Lokalise</span><span class="ticker-item">Surfshark</span><span class="ticker-item">Kilo Health</span><span class="ticker-item">Hostinger</span><span class="ticker-item">Lumora</span><span class="ticker-item">Senocom</span><span class="ticker-item">Dankolab</span><span class="ticker-item">Onecell</span>
+  </div>
+</div>
+
+<section id="how">
+  <div class="container">
+    <h2>How AINA works</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Share a brief</h3><p>Tell us about the role in plain language. AINA acts as your talent partner — helping you shape the ideal candidate profile, define what good looks like, and build the right screening criteria together.</p><div class="step-time">⏱ 5 minutes</div></div>
+      <div class="step"><div class="step-num">2</div><h3>AINA screens every candidate</h3><p>Every applicant completes an async AI interview — scored across 4 axes: Job Fit, Company Fit, Hire Probability, Success Probability.</p><div class="step-time">⏱ Up to 24 hours</div></div>
+      <div class="step"><div class="step-num">3</div><h3>Review scores & invite</h3><p>Get a ranked shortlist with scores, interview summaries, and full context shared across your team. Invite only the candidates worth meeting.</p><div class="step-time">⏱ Your choice</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <h2>What changes when you<br>work with <em>AINA</em></h2>
+    <div class="wc-tabs">
+      <button class="wc-tab active" onclick="showWC('founder',this)">For Founders</button>
+      <button class="wc-tab" onclick="showWC('hr',this)">For TA Leaders</button>
+      <button class="wc-tab" onclick="showWC('hm',this)">For Hiring Managers</button>
+      <button class="wc-tab" onclick="showWC('rec',this)">For Recruiters</button>
+    </div>
+    <div id="wc-founder" class="wc-panel active"><div class="changes-grid">
+      <div class="change-card"><div class="change-icon">⏳</div><h3>Time to hire</h3><div class="change-before">You've had a role open for 6 weeks. The product roadmap is blocked.</div><div class="change-after">First qualified candidates in your inbox within 24h of sharing the brief.</div></div>
+      <div class="change-card"><div class="change-icon">🎯</div><h3>Hire quality</h3><div class="change-before">Every wrong hire costs 4× their salary and 3 months of team time to undo.</div><div class="change-after">Success Probability score before every offer. Predict fit before you commit.</div></div>
+      <div class="change-card"><div class="change-icon">📈</div><h3>Scaling hiring</h3><div class="change-before">Growing the team means growing the process — and the chaos that comes with it.</div><div class="change-after">Run 10× more roles with the same team. AINA does the heavy lifting.</div></div>
+    </div></div>
+    <div id="wc-hr" class="wc-panel"><div class="changes-grid">
+      <div class="change-card"><div class="change-icon">🗂️</div><h3>Inbound volume</h3><div class="change-before">80–100 applications per role. Your team spends days on triage before a single good conversation.</div><div class="change-after">AI screens overnight. You open a ranked shortlist — not an inbox.</div></div>
+      <div class="change-card"><div class="change-icon">🧠</div><h3>Evaluation consistency</h3><div class="change-before">Different recruiters evaluate differently. No shared standard, no way to compare across roles.</div><div class="change-after">4-axis Talent Mirror Score applied consistently across every role and recruiter.</div></div>
+      <div class="change-card"><div class="change-icon">💸</div><h3>Hiring cost</h3><div class="change-before">Agency fees of 20–25% per hire. Retainers. Weeks of team time. No guarantee of quality.</div><div class="change-after">7% of annual salary. No retainers. You only pay when you hire.</div></div>
+    </div></div>
+    <div id="wc-hm" class="wc-panel"><div class="changes-grid">
+      <div class="change-card"><div class="change-icon">👁️</div><h3>Pipeline visibility</h3><div class="change-before">You asked HR for an update 3 days ago. You still don't know where things stand.</div><div class="change-after">Full pipeline visible in real time. No chasing, no guessing, no surprises.</div></div>
+      <div class="change-card"><div class="change-icon">📋</div><h3>Interview context</h3><div class="change-before">You meet a candidate tomorrow and can't find notes from the last call. Everyone's working from memory.</div><div class="change-after">All scores, summaries, and interview context in one place — shared with everyone.</div></div>
+      <div class="change-card"><div class="change-icon">✅</div><h3>Hiring decisions</h3><div class="change-before">Two interviewers gave opposite feedback. No consistent data to compare. Decision delayed again.</div><div class="change-after">Structured scoring makes candidates comparable. Decisions get faster and more confident.</div></div>
+    </div></div>
+    <div id="wc-rec" class="wc-panel"><div class="changes-grid">
+      <div class="change-card"><div class="change-icon">⚡</div><h3>Time to shortlist</h3><div class="change-before">3 days of screening before the first quality interview. By then, the best candidates have accepted other offers.</div><div class="change-after">Shortlist ready in 24h. You reach candidates before the competition does.</div></div>
+      <div class="change-card"><div class="change-icon">🔁</div><h3>Repetitive work</h3><div class="change-before">Same screening questions, same intro messages, same calls — repeated hundreds of times per month.</div><div class="change-after">AI handles all first-round screening. You engage only people who've already passed the bar.</div></div>
+      <div class="change-card"><div class="change-icon">📊</div><h3>What you deliver</h3><div class="change-before">You send names and CVs. Clients don't see the work behind it — or the value you add.</div><div class="change-after">Scored shortlists with structured data. You look like a strategic partner, not a CV forwarder.</div></div>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <div class="container" style="margin-bottom:2.5rem">
+    <h2>What talent leaders say<br>about <em>AINA</em></h2>
+  </div>
+  <div class="testi-marquee-wrap">
+    <div class="testi-marquee">
+      <div class="testi-card"><div class="testi-logo">Lumora</div><div class="testi-text">"We radically improved candidate quality and accelerated initial screening. I can hardly imagine starting a search without AINA."</div><div class="testi-author"><div class="testi-av">NZ</div><div><div class="testi-name">Nikita Zatsepin</div><div class="testi-role">CTO · Lumora</div></div></div></div>
+      <div class="testi-card"><div class="testi-logo">Senocom</div><div class="testi-text">"AI interviews are a game changer: candidates love them, and we get great feedback. We close positions much faster now."</div><div class="testi-author"><div class="testi-av">RK</div><div><div class="testi-name">Roman Kineev</div><div class="testi-role">Founder · Senocom</div></div></div></div>
+      <div class="testi-card"><div class="testi-logo">Dankolab</div><div class="testi-text">"We closed 5 C# developers in a week. Everything in one place — transparent communication, team sees all responses without losing context."</div><div class="testi-author"><div class="testi-av">DR</div><div><div class="testi-name">Darya Rzheutskaya</div><div class="testi-role">Release Manager · Dankolab</div></div></div></div>
+      <div class="testi-card"><div class="testi-logo">Lyudi i Tsifry</div><div class="testi-text">"Without AINA, our process was pure chaos. Now I only see candidates who already fit the role — AI interviews filter out the rest."</div><div class="testi-author"><div class="testi-av">VK</div><div><div class="testi-name">Valeria Kuletskaya</div><div class="testi-role">BD Director · Lyudi i Tsifry</div></div></div></div>
+      <div class="testi-card"><div class="testi-logo">Onecell</div><div class="testi-text">"Senior Java Developer filled in record time. We closed the position in just a couple of hours of our own time — the bot filtered perfectly."</div><div class="testi-author"><div class="testi-av">PL</div><div><div class="testi-name">Polina Lebedeva</div><div class="testi-role">HR BP · Onecell</div></div></div></div>
+      <div class="testi-card"><div class="testi-logo">Panoramik Games</div><div class="testi-text">"AINA simplified our hiring dramatically: everything in one place, no manual input. Automates routine and frees up time for real decisions."</div><div class="testi-author"><div class="testi-av">EM</div><div><div class="testi-name">En Mi Ten</div><div class="testi-role">CMO · Panoramik Games</div></div></div></div>
+      <div class="testi-card"><div class="testi-logo">Lumora</div><div class="testi-text">"We radically improved candidate quality and accelerated initial screening. I can hardly imagine starting a search without AINA."</div><div class="testi-author"><div class="testi-av">NZ</div><div><div class="testi-name">Nikita Zatsepin</div><div class="testi-role">CTO · Lumora</div></div></div></div>
+      <div class="testi-card"><div class="testi-logo">Senocom</div><div class="testi-text">"AI interviews are a game changer: candidates love them, and we get great feedback. We close positions much faster now."</div><div class="testi-author"><div class="testi-av">RK</div><div><div class="testi-name">Roman Kineev</div><div class="testi-role">Founder · Senocom</div></div></div></div>
+      <div class="testi-card"><div class="testi-logo">Dankolab</div><div class="testi-text">"We closed 5 C# developers in a week. Everything in one place — transparent communication, team sees all responses without losing context."</div><div class="testi-author"><div class="testi-av">DR</div><div><div class="testi-name">Darya Rzheutskaya</div><div class="testi-role">Release Manager · Dankolab</div></div></div></div>
+      <div class="testi-card"><div class="testi-logo">Lyudi i Tsifry</div><div class="testi-text">"Without AINA, our process was pure chaos. Now I only see candidates who already fit the role — AI interviews filter out the rest."</div><div class="testi-author"><div class="testi-av">VK</div><div><div class="testi-name">Valeria Kuletskaya</div><div class="testi-role">BD Director · Lyudi i Tsifry</div></div></div></div>
+      <div class="testi-card"><div class="testi-logo">Onecell</div><div class="testi-text">"Senior Java Developer filled in record time. We closed the position in just a couple of hours of our own time — the bot filtered perfectly."</div><div class="testi-author"><div class="testi-av">PL</div><div><div class="testi-name">Polina Lebedeva</div><div class="testi-role">HR BP · Onecell</div></div></div></div>
+      <div class="testi-card"><div class="testi-logo">Panoramik Games</div><div class="testi-text">"AINA simplified our hiring dramatically: everything in one place, no manual input. Automates routine and frees up time for real decisions."</div><div class="testi-author"><div class="testi-av">EM</div><div><div class="testi-name">En Mi Ten</div><div class="testi-role">CMO · Panoramik Games</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="pricing-section">
+      <div class="pricing-left">
+        <h2 style="text-align:left;font-size:clamp(2rem,4vw,3.2rem)">Simple pricing.</h2>
+        <p>7% of annual salary, only when you hire. No retainers, no exclusivity. All candidate data and interview artifacts stay yours — and every plan includes a free built-in ATS.</p>
+        <div class="pricing-card">
+          <div>
+            <div class="pricing-big">7%<span> of annual salary</span></div>
+            <div class="pricing-desc">Only when you hire · All candidate data & interview artifacts stay yours · Free built-in ATS included</div>
+          </div>
+          <div class="pricing-ctas">
+            <a href="https://aina-tech.io" class="btn-dark">Hire with AINA →</a>
+            <a href="#faq" class="btn-outline">See FAQs</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;text-align:center">AINA vs recruiting agency</div>
+        <div class="compare-box">
+          <div class="cb-row header"><div class="cb-cell"></div><div class="cb-cell">Agency</div><div class="cb-cell hl">AINA</div></div>
+          <div class="cb-row"><div class="cb-cell">Upfront retainer</div><div class="cb-cell"><span class="cb-cross">✕ Yes</span></div><div class="cb-cell"><span class="cb-check">✓ None</span></div></div>
+          <div class="cb-row"><div class="cb-cell">Time to first shortlist</div><div class="cb-cell" style="color:var(--muted)">4–8 weeks</div><div class="cb-cell"><span class="cb-check">24 hours</span></div></div>
+          <div class="cb-row"><div class="cb-cell">Cost per hire</div><div class="cb-cell" style="color:var(--muted)">20–25% salary</div><div class="cb-cell"><span class="cb-check">7% of annual salary</span></div></div>
+          <div class="cb-row"><div class="cb-cell">Candidate data & artifacts</div><div class="cb-cell"><span class="cb-cross">✕ Agency keeps</span></div><div class="cb-cell"><span class="cb-check">✓ Yours forever</span></div></div>
+          <div class="cb-row"><div class="cb-cell">Built-in ATS</div><div class="cb-cell"><span class="cb-cross">✕</span></div><div class="cb-cell"><span class="cb-check">✓ Free</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">Does AI replace my recruiters? <span class="faq-arrow">▾</span></button><div class="faq-a">No. AINA removes repetitive tasks — CV triage, scheduling, first-round communication. Your team stays in control of every decision. No candidate is ever rejected automatically based only on an AI score.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">Will candidates feel uncomfortable with an AI interview? <span class="faq-arrow">▾</span></button><div class="faq-a">Most candidates prefer it. Async format means no scheduling pressure. AINA is transparent about being AI-powered — candidates rate the experience 4.7/5 and completion rates beat traditional phone screens.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">What if AINA misses a strong unconventional candidate? <span class="faq-arrow">▾</span></button><div class="faq-a">You define the scoring criteria — AINA follows your logic. You can also review the full applicant list at any time. It's a filter you control, not a black box.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">How long does setup take? <span class="faq-arrow">▾</span></button><div class="faq-a">Under 30 minutes. No integration required. Share a brief, review the generated screening flow, and AINA starts working immediately.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">How is this different from Greenhouse, Lever, or Workable? <span class="faq-arrow">▾</span></button><div class="faq-a">ATS tools track a process that still requires humans at every step. AINA automates the first half entirely — screening, scoring, and matching happen without your team. You receive a ranked shortlist, not an inbox to manage.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" style="padding:1rem 2rem 5rem">
+  <div class="container">
+    <div class="cta-final">
+      <h2 style="font-size:clamp(2.8rem,5vw,4.2rem);margin-bottom:0.6rem">See your first shortlist<br>within <em>24 hours</em></h2>
+      <p>No slides. No pitch deck. Just the product — with your own role as the example.</p>
+      <div class="cta-btns">
+        <a href="https://aina-tech.io" class="btn-light">Hire with AINA →</a>
+        <a href="https://aina-tech.io" class="btn-outline-light">Book a demo</a>
+      </div>
+      <div class="trust-row">
+        <span class="trust-item">✓ 14-day free trial</span>
+        <span class="trust-dot"></span>
+        <span class="trust-item">✓ Pay when you hire</span>
+        <span class="trust-dot"></span>
+        <span class="trust-item">✓ No shortlist in 24h = no charge</span>
+        <span class="trust-dot"></span>
+        <span class="trust-item">✓ Live in 30 min</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:3.5rem 2rem;border-top:1px solid var(--border)">
+  <div class="container">
+    <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:2rem">As seen in</div>
+    <div class="press-grid">
+      <a class="press-card" href="https://tech.eu/2026/01/15/aina-introduces-ai-driven-hiring-platform-backed-by-1m-raise/" target="_blank" rel="noopener"><span class="press-outlet">Tech.eu</span><div class="press-headline">AINA introduces AI-driven hiring platform backed by $1M raise</div><div class="press-footer"><span class="press-date">Jan 15, 2026</span><span class="press-link">Read →</span></div></a>
+      <a class="press-card" href="https://techfundingnews.com/aina-raises-1m-seed-to-fix-ai-hiring-chaos/" target="_blank" rel="noopener"><span class="press-outlet">TechFunding News</span><div class="press-headline">AINA raises $1M seed to fix AI hiring chaos</div><div class="press-footer"><span class="press-date">Jan 2026</span><span class="press-link">Read →</span></div></a>
+      <a class="press-card" href="https://www.finsmes.com/2026/01/aina-raises-1m-in-seed-funding.html" target="_blank" rel="noopener"><span class="press-outlet">Finsmes</span><div class="press-headline">AINA raises $1M in seed funding</div><div class="press-footer"><span class="press-date">Jan 2026</span><span class="press-link">Read →</span></div></a>
+      <a class="press-card" href="https://itbrief.co.uk/story/aina-raises-usd-1-million-for-ai-hiring-platform-rollout" target="_blank" rel="noopener"><span class="press-outlet">IT Brief UK</span><div class="press-headline">AINA raises $1M for AI hiring platform rollout</div><div class="press-footer"><span class="press-date">Jan 2026</span><span class="press-link">Read →</span></div></a>
+      <a class="press-card" href="https://thefuturemedia.eu/the-job-markets-hidden-crisis-recruiters-and-what-aina-built-to-solve-it/" target="_blank" rel="noopener"><span class="press-outlet">The Future Media</span><div class="press-headline">The job market's hidden crisis: recruiters and what AINA built to solve it</div><div class="press-footer"><span class="press-date">2026</span><span class="press-link">Read →</span></div></a>
+      <a class="press-card" href="https://techround.co.uk/news/will-ursula-von-der-leyens-eu-inc-finally-equal-the-playing-field-for-european-and-us-startups/" target="_blank" rel="noopener"><span class="press-outlet">TechRound</span><div class="press-headline">Will EU Inc finally equal the playing field for European startups?</div><div class="press-footer"><span class="press-date">2026</span><span class="press-link">Read →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section style="padding:2.5rem 2rem;border-top:1px solid var(--border);background:var(--bg2)">
+  <div class="container">
+    <div class="sec-grid">
+      <div class="sec-card"><div class="sec-icon">🔒</div><div><div class="sec-title">GDPR & CCPA compliant</div><div class="sec-text">Full compliance with EU, UK, and US data privacy regulations.</div></div></div>
+      <div class="sec-card"><div class="sec-icon">🚫</div><div><div class="sec-title">Data never trains AI models</div><div class="sec-text">Your candidates' data is yours. Never used to train any model.</div></div></div>
+      <div class="sec-card"><div class="sec-icon">🧑‍⚖️</div><div><div class="sec-title">Humans make the final call</div><div class="sec-text">No auto-rejection based on AI scores. Every decision stays with your team.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="max-width:1080px;margin:0 auto;width:100%">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)">
+      <div class="footer-logo">AI<span>NA</span></div>
+      <div style="display:flex;gap:0.6rem;align-items:center">
+        <a href="https://www.linkedin.com/company/108039466" target="_blank" rel="noopener" style="width:36px;height:36px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text)" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://www.threads.com/@aina.tech.io" target="_blank" rel="noopener" style="width:36px;height:36px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text)" title="Threads"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 012.086.068c-.188-.862-.602-1.498-1.235-1.884-.825-.501-1.947-.507-3.096-.01l-.628-1.84c1.582-.543 3.199-.53 4.56.04 1.515.631 2.518 1.84 2.909 3.512.23-.02.449-.026.655-.015 1.141.05 2.16.428 2.945 1.095.977.826 1.52 2.017 1.584 3.44.164 3.595-2.065 6.4-6.498 6.432z"/></svg></a>
+        <a href="https://www.instagram.com/aina.tech.io" target="_blank" rel="noopener" style="width:36px;height:36px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text)" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem;padding-top:1.2rem">
+      <p style="font-size:0.75rem;color:var(--muted)">© 2026 TECH DUCK L.L.C-FZ</p>
+      <div style="display:flex;gap:1.2rem;flex-wrap:wrap">
+        <a href="https://aina-tech.io/legal/privacy-policy" target="_blank" style="font-size:0.75rem;color:var(--muted);text-decoration:none">Privacy Policy</a>
+        <a href="https://aina-tech.io/legal/terms" target="_blank" style="font-size:0.75rem;color:var(--muted);text-decoration:none">Terms of Use</a>
+        <a href="https://aina-tech.io/legal/public-offer" target="_blank" style="font-size:0.75rem;color:var(--muted);text-decoration:none">Public Offer</a>
+        <a href="https://aina-tech.io/legal/dpa" target="_blank" style="font-size:0.75rem;color:var(--muted);text-decoration:none">Data Processing Agreement</a>
+        <a href="https://aina-tech.io/legal/cookies-policy" target="_blank" style="font-size:0.75rem;color:var(--muted);text-decoration:none">Cookies Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showWC(id, btn) {
+  document.querySelectorAll('.wc-panel').forEach(function(el){ el.classList.remove('active'); });
+  document.querySelectorAll('.wc-tab').forEach(function(el){ el.classList.remove('active'); });
+  document.getElementById('wc-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleFAQ(btn) {
+  var item = btn.closest('.faq-item');
+  var wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(el){ el.classList.remove('open'); });
+  if (!wasOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
